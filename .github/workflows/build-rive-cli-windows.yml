@@ -1,0 +1,19 @@
+name: Build rive-cli Windows binary
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build release binary
+        run: cargo build --release --bin rive-cli
+      - name: Upload rive-cli.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: rive-cli-windows
+          path: target/release/rive-cli.exe
